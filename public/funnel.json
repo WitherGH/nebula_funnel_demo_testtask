@@ -1,0 +1,85 @@
+{ 
+    "version": "1.0",
+    "funnelID": "demo_onboarding",
+    "locale": "en",
+    "steps": [
+        {
+            "id": "welcome",
+            "type": "welcome",
+            "content": {
+                "title": "Start your reading in 3 minutes",
+                "subtitle": "We'll match you with the right expert for your goals",
+                "cta": "Start"
+            },
+            "next": "goal"
+        },
+        {
+            "id": "goal",
+            "type": "question",
+            "question": {
+                "kind": "single_choice",
+                "text": "What is your main focus right now?",
+                "options": [
+                    { "id": "love", "label": "Relationships", "next": "relationship_status"},
+                    { "id": "self", "label": "Self-discovery", "next": "birth"},
+                    { "id": "career", "label": "Career & Wealth", "next": "birth"}
+                ]
+            }
+        },
+        {
+        "id": "relationship_status",
+            "type": "question",
+            "question": {
+                "kind": "single_choice",
+                "text": "What is your current status?",
+                "options": [
+                    { "id": "single", "label": "Single", "next": "birth"},
+                    { "id": "dating", "label": "In a relationship", "next": "birth"},
+                    { "id": "complicated", "label": "It's complicated", "next": "birth"}
+                ]
+            }
+        },
+        {
+            "id": "birth",
+            "type": "form",
+            "content": {"title": "Tell us a bit about you", "subtitle": "This helps personalize your reading"},
+            "fields": [
+                {"id": "name", "type": "text", "label": "Name", "placeholder": "Enter your name", "required": true, "minLength": 2, "maxLength": 40},
+                {"id": "birth_date", "type": "date", "label": "Date of birth", "required":true},
+                {"id": "birth_time_known", "type": "checkbox", "label": "I know my exact birth time", "required": false},
+                {"id": "birth_time", "type": "time", "label": "Birth time", "required":false, "visible_if": { "field": "birth_time_known", "equals": true} },
+                {"id": "birth_place", "type": "text", "label": "Place of birth", "placeholder":"City", "required": true, "minLength": 2, "maxLength": 40}
+            ],
+            "on_valid_next": "insights_preview",
+            "on_invalid_next": "birth"
+        },
+        {
+            "id": "insights_preview",
+            "type": "question",
+            "question": {
+                "kind" : "single_choice",
+                "text": "Would you like to receive daily helpful insights?",
+                "options": [
+                    {"id": "yes", "label": "Yes", "next": "email_capture"},
+                    {"id": "no", "label": "No", "next": "thank_you"}
+                ]
+            }
+        },
+        {
+            "id": "email_capture",
+            "type": "form",
+            "content": {"title": "Where should we send insights?", "subtitle": "You can unsubscribe anytime"},
+            "fields": [
+                {"id": "email", "type": "email", "label": "Email", "placeholder": "email@example.com", "required":true, "pattern": "^\\S+@\\S+\\.\\S+$"},
+                {"id": "gdpr", "type": "checkbox", "label": "I agree to receive emails", "required":true}
+            ],
+            "on_valid_next": "thank_you",
+            "on_invalid_next": "email_capture"
+        },
+        {
+            "id":"thank_you",
+            "type":"thank_you",
+            "content": {"title": "All set! Personalization saved", "subtitle": "You can continue in our portal or install the app"}
+        }
+    ]
+}
